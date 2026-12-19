@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}Assess | AcadAssist{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Student Assessment</h1>
+    <p class="lead">
+        Enter the student's current academic situation. AcadAssist checks the
+        facts against 20 fixed IF-THEN rules and reports the overall risk
+        status, intervention recommendations, and explanations.
+    </p>
+</div>
+
+<div id="form-alert" class="alert alert-error" role="alert" tabindex="-1" hidden></div>
+
+<noscript>
+    <div class="alert alert-warning">
+        JavaScript is required to validate and evaluate the assessment form.
+    </div>
+</noscript>
+
+<form id="assessment-form" class="assessment-form" novalidate>
+
+    <!-- 1. Student Information -->
+    <fieldset class="card form-section">
+        <legend>1. Student Information</legend>
+        <div class="form-grid">
+            <div class="field">
+                <label for="student_name">Student name <span class="optional-tag">(optional)</span></label>
+                <input type="text" id="student_name" name="student_name" maxlength="100"
+                       autocomplete="name" placeholder="e.g., Juan Dela Cruz"
+                       aria-describedby="student_name-error">
+                <p class="error-text" id="student_name-error" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="student_id">Student ID <span class="optional-tag">(optional)</span></label>
+                <input type="text" id="student_id" name="student_id" maxlength="30"
+                       placeholder="e.g., 2024-00123"
+                       aria-describedby="student_id-error">
+                <p class="error-text" id="student_id-error" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="year_level">Year level</label>
+                <select id="year_level" name="year_level" aria-describedby="year_level-error">
+                    <option value="">Select year level</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+                <p class="error-text" id="year_level-error" hidden></p>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- 2. Attendance -->
+    <fieldset class="card form-section">
+        <legend>2. Attendance</legend>
+        <div class="form-grid">
+            <div class="field">
+                <label for="absences_hours">Hours absent</label>
+                <input type="number" id="absences_hours" name="absences_hours"
+                       min="0" step="0.01" inputmode="decimal" placeholder="e.g., 6"
+                       aria-describedby="absences_hours-error absence-rate">
+                <p class="error-text" id="absences_hours-error" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="total_class_hours">Total class hours so far</label>
+                <input type="number" id="total_class_hours" name="total_class_hours"
+                       min="1" max="500" step="0.01" inputmode="decimal" placeholder="e.g., 54"
+                       aria-describedby="total_class_hours-error absence-rate">
+                <p class="error-text" id="total_class_hours-error" hidden></p>
+            </div>
+        </div>
+        <p id="absence-rate" class="absence-rate" aria-live="polite">Absence rate: &mdash;</p>
+    </fieldset>
+
+    <!-- 3. Academic Performance -->
+    <fieldset class="card form-section">
+        <legend>3. Academic Performance</legend>
+        <div class="form-grid">
+            <div class="field">
+                <label for="current_grade">Current average grade</label>
+                <input type="number" id="current_grade" name="current_grade"
+                       min="1.00" max="5.00" step="0.01" inputmode="decimal" placeholder="e.g., 2.50"
+                       aria-describedby="current_grade-hint current_grade-error">
+                <p class="field-hint" id="current_grade-hint">1.00 = highest, 3.00 = passing, 5.00 = failing</p>
+                <p class="error-text" id="current_grade-error" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="failing_subjects">Number of failing subjects</label>
+                <input type="number" id="failing_subjects" name="failing_subjects"
+                       min="0" max="20" step="1" inputmode="numeric" placeholder="e.g., 0"
+                       aria-describedby="failing_subjects-error">
+                <p class="error-text" id="failing_subjects-error" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="missing_requirements">Missing requirements</label>
+                <input type="number" id="missing_requirements" name="missing_requirements"
+                       min="0" max="20" step="1" inputmode="numeric" placeholder="e.g., 0"
+                       aria-describedby="missing_requirements-error">
+                <p class="error-text" id="missing_requirements-error" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="inc_count">INC grades (incomplete)</label>
+                <input type="number" id="inc_count" name="inc_count"
+                       min="0" max="20" step="1" inputmode="numeric" placeholder="e.g., 0"
+                       aria-describedby="inc_count-error">
+                <p class="error-text" id="inc_count-error" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="previous_gwa">Previous GWA</label>
+                <input type="number" id="previous_gwa" name="previous_gwa"
+                       min="1.00" max="5.00" step="0.01" inputmode="decimal" placeholder="e.g., 2.25"
+                       aria-describedby="previous_gwa-error">
+                <label class="checkbox-inline" for="no_previous_gwa">
+                    <input type="checkbox" id="no_previous_gwa">
+                    First semester / no GWA yet
+                </label>
+                <p class="error-text" id="previous_gwa-error" hidden></p>
+            </div>
+
+            <div class="field">
+                <label for="units_enrolled">Units enrolled</label>
+                <input type="number" id="units_enrolled" name="units_enrolled"
+                       min="1" max="35" step="1" inputmode="numeric" placeholder="e.g., 21"
+                       aria-describedby="units_enrolled-error">
+                <p class="error-text" id="units_enrolled-error" hidden></p>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- 4. Workload & Habits -->
+    <fieldset class="card form-section">
+        <legend>4. Workload &amp; Habits</legend>
+        <div class="form-grid">
+            <div class="field">
+                <label for="study_hours_week">Study hours per week</label>
+                <input type="number" id="study_hours_week" name="study_hours_week"
+                       min="0" max="80" step="0.01" inputmode="decimal" placeholder="e.g., 10"
+                       aria-describedby="study_hours_week-error">
+                <p class="error-text" id="study_hours_week-error" hidden></p>
+            </div>
+
+            <div class="field toggle-field">
+                <input type="checkbox" id="is_working" name="is_working" class="toggle-input">
+                <div class="toggle-text">
+                    <label for="is_working">Currently working?</label>
+                    <p class="field-hint">Turn on to enter work hours per week.</p>
+                </div>
+            </div>
+
+            <div class="field" id="work_hours_field" hidden>
+                <label for="work_hours_week">Work hours per week</label>
+                <input type="number" id="work_hours_week" name="work_hours_week"
+                       min="0" max="80" step="0.01" inputmode="decimal" placeholder="e.g., 20"
+                       aria-describedby="work_hours_week-error" disabled>
+                <p class="error-text" id="work_hours_week-error" hidden></p>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- 5. Support & Progress -->
+    <fieldset class="card form-section">
+        <legend>5. Support &amp; Progress</legend>
+        <div class="form-grid">
+            <div class="field" role="radiogroup" aria-labelledby="has_difficulty-label"
+                 aria-describedby="has_difficulty-error">
+                <span class="field-label" id="has_difficulty-label">Reported personal, health or financial difficulty?</span>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="has_difficulty" value="true"> Yes
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="has_difficulty" value="false"> No
+                    </label>
+                </div>
+                <p class="error-text" id="has_difficulty-error" hidden></p>
+            </div>
+
+            <div class="field" role="radiogroup" aria-labelledby="attended_consultation-label"
+                 aria-describedby="attended_consultation-error">
+                <span class="field-label" id="attended_consultation-label">Already attended a consultation this term?</span>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="attended_consultation" value="true"> Yes
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="attended_consultation" value="false"> No
+                    </label>
+                </div>
+                <p class="error-text" id="attended_consultation-error" hidden></p>
+            </div>
+
+            <div class="field field-full" role="radiogroup" aria-labelledby="performance_trend-label"
+                 aria-describedby="performance_trend-error">
+                <span class="field-label" id="performance_trend-label">Performance trend</span>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="performance_trend" value="improving"> Improving
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="performance_trend" value="stable"> Stable
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="performance_trend" value="declining"> Declining
+                    </label>
+                </div>
+                <p class="error-text" id="performance_trend-error" hidden></p>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- Actions and sample loader -->
+    <div class="form-actions">
+        <div class="form-actions-buttons">
+            <button type="submit" id="evaluate-button" class="btn btn-primary">
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="evaluate-label">Evaluate</span>
+            </button>
+            <button type="button" id="reset-button" class="btn btn-secondary">Reset form</button>
+        </div>
+
+        <div class="sample-loader">
+            <label for="sample-case" class="sample-label">Load sample case</label>
+            <select id="sample-case" class="sample-select">
+                <option value="">Choose a sample&hellip;</option>
+            </select>
+        </div>
+    </div>
+</form>
+
+<!-- Results are rendered here by renderResults() in static/js/app.js. -->
+<section id="results-section" class="results-section" aria-label="Assessment results"
+         aria-live="polite" tabindex="-1" hidden></section>
+{% endblock %}

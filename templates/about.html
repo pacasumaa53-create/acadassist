@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}About | AcadAssist{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>About AcadAssist</h1>
+    <p class="lead">
+        AcadAssist is a mini rule-based expert system for student academic
+        performance intervention. It turns everyday academic facts into a clear
+        risk status, a practical action plan, and an explanation that an adviser
+        can check line by line.
+    </p>
+</div>
+
+<section class="card about-section" aria-labelledby="about-does-heading">
+    <h2 id="about-does-heading">What the System Does</h2>
+    <p>
+        AcadAssist reviews a student's attendance, grades, missing requirements,
+        incomplete grades, workload, study habits, support situation, and
+        performance trend against 20 fixed IF-THEN rules. For every assessment
+        it reports the overall risk status, a numbered recommendation plan, the
+        rules that fired with their evidence, the rules that did not fire and
+        why, and the exact facts that were evaluated.
+    </p>
+    <p>
+        Each assessment is saved to a local SQLite history for later review.
+        The history is only a record of past assessments; it never changes how
+        the rules decide.
+    </p>
+</section>
+
+<section class="card about-section" aria-labelledby="about-audience-heading">
+    <h2 id="about-audience-heading">Who It Is For</h2>
+    <ul class="about-audience-list">
+        <li>
+            <strong>Academic advisers and counselors</strong> &mdash; to spot
+            risk earlier, prepare for a student conversation, and keep
+            intervention notes consistent.
+        </li>
+        <li>
+            <strong>Instructors and program coordinators</strong> &mdash; to
+            understand which academic and workload factors are affecting a
+            student and where to refer them for support.
+        </li>
+        <li>
+            <strong>Students</strong> &mdash; to see how their current grades,
+            attendance, and study habits map to concrete next steps.
+        </li>
+    </ul>
+</section>
+
+<section class="principle-card" aria-labelledby="principle-heading">
+    <p class="principle-eyebrow">Rule-Based by Design</p>
+    <h2 id="principle-heading">Transparent Decisions Only</h2>
+    <p class="principle-statement">AcadAssist makes decisions only with explicit IF-THEN rules. It does not use machine learning or generative AI.</p>
+    <p>
+        Every rule is written as ordinary Python <code>if</code> /
+        <code>elif</code> / <code>else</code> code in
+        <code>engine/inference.py</code> and stored as plain data in the
+        knowledge base. If a conclusion appears on screen, the system can show
+        the rule and the facts that produced it.
+    </p>
+</section>
+
+<section class="card about-section" aria-labelledby="how-it-works-heading">
+    <h2 id="how-it-works-heading">How It Works</h2>
+    <p class="section-note">
+        Each assessment moves through five stages, from raw input to a
+        checkable explanation.
+    </p>
+
+    <ol class="process-flow" aria-label="How AcadAssist processes an assessment">
+        <li class="process-step">
+            <span class="process-step-number">Step 1</span>
+            <h3>User Input</h3>
+            <p>The adviser enters the student's attendance, grades, workload, and support facts.</p>
+        </li>
+        <li class="process-step">
+            <span class="process-step-number">Step 2</span>
+            <h3>Validation</h3>
+            <p>Every value is checked for type, range, and consistency before evaluation.</p>
+        </li>
+        <li class="process-step">
+            <span class="process-step-number">Step 3</span>
+            <h3>Rule Evaluation <span class="step-subtitle">(Knowledge Base)</span></h3>
+            <p>All 20 plain Python IF-THEN rules are checked against the validated facts.</p>
+        </li>
+        <li class="process-step">
+            <span class="process-step-number">Step 4</span>
+            <h3>Conclusion</h3>
+            <p>Triggered rules are combined into one overall status (highest severity wins) and an action plan.</p>
+        </li>
+        <li class="process-step">
+            <span class="process-step-number">Step 5</span>
+            <h3>Explanation</h3>
+            <p>The system shows BECAUSE evidence, THEREFORE conclusions, rules not triggered, and the facts used.</p>
+        </li>
+    </ol>
+</section>
+
+<section class="card about-section support-note" aria-labelledby="support-heading">
+    <h2 id="support-heading">Supports, Does Not Replace, Adviser Judgment</h2>
+    <p>
+        AcadAssist supports, but does not replace, an adviser's judgment. It is
+        a decision-support tool: it applies rules consistently and explains its
+        reasoning, but it does not know the full context of a student's life,
+        health, or circumstances. Its output is a starting point for a
+        conversation. Final decisions about interventions should always be made
+        by a qualified adviser or counselor who knows the student.
+    </p>
+</section>
+
+<section class="card about-section" aria-labelledby="project-info-heading">
+    <h2 id="project-info-heading">Project Information</h2>
+    <dl class="about-meta">
+        <div class="about-meta-row">
+            <dt>Course</dt>
+            <dd>ITD 109 &ndash; Knowledge-Based Systems</dd>
+        </div>
+        <div class="about-meta-row">
+            <dt>Instructor</dt>
+            <dd>[Instructor Name]</dd>
+        </div>
+        <div class="about-meta-row">
+            <dt>School Year</dt>
+            <dd>2026&ndash;2027</dd>
+        </div>
+        <div class="about-meta-row">
+            <dt>Project</dt>
+            <dd>Final Project &mdash; AcadAssist</dd>
+        </div>
+    </dl>
+</section>
+
+<section class="card about-section" aria-labelledby="members-heading">
+    <h2 id="members-heading">Group Members</h2>
+    <ul class="member-list role-list">
+        <li>
+            <strong>[Member 1 &ndash; Full Name]</strong>
+            <span class="member-role">Knowledge Base &amp; Rule Engine Lead</span>
+        </li>
+        <li>
+            <strong>[Member 2 &ndash; Full Name]</strong>
+            <span class="member-role">Explanation Facility, API, Database &amp; Testing Lead</span>
+        </li>
+        <li>
+            <strong>[Member 3 &ndash; Full Name]</strong>
+            <span class="member-role">Frontend &amp; User Interface Lead</span>
+        </li>
+        <li>
+            <strong>[Member 4 &ndash; Full Name]</strong>
+            <span class="member-role">QA, Flowcharts &amp; Documentation Lead</span>
+        </li>
+    </ul>
+</section>
+{% endblock %}

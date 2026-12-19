@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Knowledge Base &ndash; 20 IF-THEN Rules | AcadAssist{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Knowledge Base &ndash; 20 IF-THEN Rules</h1>
+    <p class="lead">
+        These are the 20 fixed rules that drive every AcadAssist assessment.
+        Each one is implemented as a plain Python <code>if</code> /
+        <code>elif</code> / <code>else</code> statement in
+        <code>engine/inference.py</code> &mdash; not as machine learning,
+        generative AI, or a third-party rule engine.
+    </p>
+</div>
+
+<div id="kb-alert" class="alert alert-error" role="alert" hidden></div>
+
+<section class="card kb-legend" aria-labelledby="kb-legend-heading">
+    <h2 id="kb-legend-heading">Severity Legend</h2>
+    <p class="section-note">
+        Every rule has a severity level. Colour is never the only signal: the
+        severity word always appears in the badge.
+    </p>
+    <ul class="severity-legend">
+        <li class="legend-item">
+            <span class="badge badge-critical">CRITICAL</span>
+            <span class="legend-text"><strong>Critical</strong> &mdash; immediate risk; urgent intervention is needed.</span>
+        </li>
+        <li class="legend-item">
+            <span class="badge badge-high">HIGH</span>
+            <span class="legend-text"><strong>High</strong> &mdash; significant risk that needs prompt action.</span>
+        </li>
+        <li class="legend-item">
+            <span class="badge badge-moderate">MODERATE</span>
+            <span class="legend-text"><strong>Moderate</strong> &mdash; emerging or combined risk that needs planned support.</span>
+        </li>
+        <li class="legend-item">
+            <span class="badge badge-low">LOW</span>
+            <span class="legend-text"><strong>Low</strong> &mdash; a minor concern worth monitoring.</span>
+        </li>
+        <li class="legend-item">
+            <span class="badge badge-info">INFO</span>
+            <span class="legend-text"><strong>Info</strong> &mdash; useful context or a reminder, not a risk by itself.</span>
+        </li>
+        <li class="legend-item">
+            <span class="badge badge-none">NONE</span>
+            <span class="legend-text"><strong>None / Good Standing</strong> &mdash; no risk indicated by this rule.</span>
+        </li>
+    </ul>
+    <p class="legend-note">
+        <strong>How the overall status is chosen:</strong> the highest severity
+        among all triggered rules wins, in this order:
+        <span class="legend-order">CRITICAL &rarr; HIGH &rarr; MODERATE &rarr; LOW &rarr; INFO &rarr; NONE</span>.
+        NONE corresponds to Good Standing.
+    </p>
+</section>
+
+<section class="card kb-controls" aria-labelledby="kb-browse-heading">
+    <h2 id="kb-browse-heading">Browse the Rules</h2>
+    <div class="kb-controls-grid">
+        <div class="field kb-search-field">
+            <label for="kb-search">Search rules</label>
+            <input type="search" id="kb-search" name="kb-search"
+                   placeholder="ID, name, category, or keyword"
+                   autocomplete="off" aria-controls="kb-list" disabled>
+        </div>
+
+        <div class="field">
+            <label for="kb-category">Category</label>
+            <select id="kb-category" name="kb-category" aria-controls="kb-list" disabled>
+                <option value="">All categories</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="kb-severity">Severity</label>
+            <select id="kb-severity" name="kb-severity" aria-controls="kb-list" disabled>
+                <option value="">All severities</option>
+                <option value="critical">CRITICAL</option>
+                <option value="high">HIGH</option>
+                <option value="moderate">MODERATE</option>
+                <option value="low">LOW</option>
+                <option value="info">INFO</option>
+                <option value="none">NONE</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="kb-controls-footer">
+        <p id="kb-count" class="kb-count" aria-live="polite">Loading rules&hellip;</p>
+        <button type="button" id="kb-clear" class="btn btn-secondary btn-small" disabled>Clear filters</button>
+    </div>
+</section>
+
+<div id="kb-list" class="kb-list" aria-busy="false"></div>
+
+<div id="kb-empty" class="card kb-state" hidden>
+    <p id="kb-empty-message" class="empty-note"></p>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment History | AcadAssist{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Assessment History</h1>
+    <p class="lead">
+        Every saved assessment is stored in a local SQLite database so advisers
+        can review past risk statuses and recommendations. Choose
+        <strong>View</strong> to open a saved result in the same layout as the
+        Assess page.
+    </p>
+</div>
+
+<div id="history-alert" class="alert alert-error" role="alert" tabindex="-1" hidden></div>
+<div id="history-feedback" class="alert alert-success" role="status" hidden></div>
+
+<noscript>
+    <div class="alert alert-warning">
+        JavaScript is required to load and manage the saved assessment history.
+    </div>
+</noscript>
+
+<section id="history-panel" class="card history-panel" aria-labelledby="history-list-heading">
+    <div class="history-panel-header">
+        <div>
+            <h2 id="history-list-heading">Saved Assessments</h2>
+            <p id="history-count" class="section-note history-count" aria-live="polite">Loading saved assessments&hellip;</p>
+        </div>
+        <button type="button" id="history-clear" class="btn btn-danger btn-small" disabled>Clear all history</button>
+    </div>
+
+    <div id="history-loading" class="history-state" role="status">
+        <span class="spinner history-spinner" aria-hidden="true"></span>
+        <span>Loading saved assessments&hellip;</span>
+    </div>
+
+    <div id="history-empty" class="history-state history-empty" hidden>
+        <p class="empty-note">No assessments yet. Run your first evaluation on the Assess page.</p>
+        <a class="btn btn-primary" href="{{ url_for('index') }}">Go to the Assess page</a>
+    </div>
+
+    <div id="history-table-wrap" class="table-wrap history-table-wrap" hidden>
+        <table class="history-table">
+            <caption class="sr-only">Saved assessments, newest first</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Date and time</th>
+                    <th scope="col">Student</th>
+                    <th scope="col">Overall status</th>
+                    <th scope="col">Fired rule IDs</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="history-detail-section" class="results-section history-detail" aria-labelledby="history-detail-heading" tabindex="-1" hidden>
+    <div class="history-detail-heading">
+        <h2 id="history-detail-heading">Saved Assessment Detail</h2>
+        <p id="history-detail-meta" class="section-note"></p>
+    </div>
+    <div id="history-detail" class="history-detail-body"></div>
+</section>
+{% endblock %}
